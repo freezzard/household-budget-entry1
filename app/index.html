@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth &amp; Ledger — Household Budget Planner</title>
+<meta name="description" content="A household budget planner: plan the month, follow the 50/30/20 rule, watch the year, and fund your goals.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="#/">
+    <span class="brand-mark" aria-hidden="true">H&amp;L</span>
+    <span class="brand-words">
+      <span class="brand-name">Hearth &amp; Ledger</span>
+      <span class="brand-sub">The Hartono household budget</span>
+    </span>
+  </a>
+  <nav class="site-nav" aria-label="Budget sections">
+    <a href="#/" data-navlink="overview">Overview</a>
+    <a href="#/plan" data-navlink="plan">Monthly plan</a>
+    <a href="#/year" data-navlink="year">Year in review</a>
+    <a href="#/goals" data-navlink="goals">Savings goals</a>
+  </nav>
+  <div class="head-tools">
+    <span class="tool-label" id="currency-label">Show money in</span>
+    <div class="segmented" role="group" aria-labelledby="currency-label">
+      <button type="button" data-currency="IDR">Rp</button>
+      <button type="button" data-currency="USD">$</button>
+    </div>
+  </div>
+</header>
+<main id="app" class="page-shell"></main>
+<footer class="site-foot">
+  <p><strong>Hearth &amp; Ledger</strong> is a paper-free household ledger: every figure on these pages is
+  planned or recorded by the household itself, and every chart is drawn from the same numbers you can edit
+  in the <a href="#/plan">monthly plan</a>.</p>
+  <p class="foot-note">The 50/30/20 guide used here: about 50% of take-home pay for needs, 30% for wants,
+  and 20% for savings and extra debt payments. It is a guide, not a grade — the planner shows where your
+  household stands against it and what a small change would do.</p>
+</footer>
+</body>
+</html>
