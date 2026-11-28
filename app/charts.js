@@ -111,12 +111,15 @@ export function savingsSlopeChart(monthHistory, formatValue) {
   return chartMarkup;
 }
 
-// A horizontal meter comparing one rule group's share with its guide share.
+// A horizontal meter comparing one rule group's share with its guide share. For needs and wants the
+// guide is a ceiling; for savings it is a floor, and the wording says which side the group fell on.
 export function ruleMeter(row, formatPct) {
   const shareWidth = Math.min(row.sharePercent, 100);
   const targetLeft = Math.min(row.targetShare, 100);
-  const overTarget = row.gapToTarget > 0;
-  const stateWord = overTarget ? 'over the guide' : 'within the guide';
+  const isSavingsRow = row.id === 'savings';
+  const savingsWord = row.gapToTarget >= 0 ? 'meets the guide' : 'under the guide — the sweep closes the gap';
+  const ceilingWord = row.gapToTarget > 0 ? 'over the guide' : 'within the guide';
+  const stateWord = isSavingsRow ? savingsWord : ceilingWord;
   const meterMarkup = `<div class="meter ${row.tone}"><div class="meter-head"><span class="meter-name">${row.name}</span><span class="meter-reading">${formatPct(row.sharePercent)} of pay · guide ${row.targetShare}% · ${stateWord}</span></div><div class="meter-track"><div class="meter-fill" style="width:${shareWidth}%"></div><div class="meter-target" style="left:${targetLeft}%"></div></div></div>`;
   return meterMarkup;
 }
